@@ -6,7 +6,7 @@ Bản xuất từ giao diện Skill Lab đã chốt ngày 29/12/2026. 180 buổi
 
 Nếu đã tải bản trước lên GitHub, hãy chép đè các tệp trong ZIP này vào thư mục gốc của kho, giữ nguyên .git và .env.local riêng của bạn. Hai tệp sửa lỗi là `build.js` và `api/backend.js`. Không chạy lại SQL nếu đã cài đặt. Commit và đẩy lên nhánh đang liên kết Vercel. Dùng bản deploy của commit mới.
 
-Vercel chỉ cần ba biến Supabase ở bảng dưới. Không cần APP_ORIGIN trên Vercel. Giữ bật Automatically expose System Environment Variables. Khi xử lý POST, máy chủ đối chiếu Origin với Host và tên miền do Vercel cung cấp. Production dùng VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL hoặc VERCEL_BRANCH_URL. Preview dùng địa chỉ deploy hoặc nhánh tương ứng. Nếu có nhiều tên miền tùy chỉnh, dùng tên miền Production chính hoặc chuyển hướng bí danh về tên miền đó. Khi phát triển cục bộ dùng http://localhost:3000.
+Vercel chỉ cần ba biến Supabase ở bảng dưới. Không cần APP_ORIGIN trên Vercel. Giữ bật Automatically expose System Environment Variables. Khi xử lý POST, máy chủ đối chiếu Origin với Host và tên miền do Vercel cung cấp. Production dùng VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL hoặc VERCEL_BRANCH_URL. Preview dùng địa chỉ deploy hoặc nhánh tương ứng. Bản này cho phép thêm skill.portfoliobyson.site và mkt-gold.vercel.app trên Production. Khi chuyển dự án, cập nhật hai tên miền này trong api/backend.js. Khi phát triển cục bộ dùng http://localhost:3000.
 
 ## Bắt đầu nhanh
 

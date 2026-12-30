@@ -16,6 +16,9 @@ export function sameOrigin(headers){
  if(headers.origin!=='https://'+host)return false
  if(headers['sec-fetch-site'] && headers['sec-fetch-site']!=='same-origin')return false
  const domains=[env.VERCEL_URL,env.VERCEL_BRANCH_URL]
+ if(env.VERCEL_ENV==='production' || (!env.VERCEL_ENV && env.NODE_ENV==='production')){
+  domains.push('skill.portfoliobyson.site','mkt-gold.vercel.app')
+ }
  if(!env.VERCEL_ENV || env.VERCEL_ENV==='production')domains.push(env.VERCEL_PROJECT_PRODUCTION_URL)
  if(domains.some(domain=>domain && domain.toLowerCase()===host))return true
  return false

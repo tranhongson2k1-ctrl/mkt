@@ -51,6 +51,13 @@ test('Vercel domains, preview isolation, local development and secure cookies',a
  Object.assign(process.env,{SUPABASE_URL:'https://test.supabase.co',SUPABASE_SECRET_KEY:'test_secret',SUPABASE_PUBLISHABLE_KEY:'test_public'})
  Object.assign(process.env,{VERCEL:'1',VERCEL_ENV:'production',VERCEL_PROJECT_PRODUCTION_URL:'prod.example',VERCEL_URL:'test-123.vercel.app',VERCEL_BRANCH_URL:'test-main.vercel.app'})
  delete process.env.APP_ORIGIN
+ for(const host of ['skill.portfoliobyson.site','mkt-gold.vercel.app']){
+  assert.ok(run(host))
+  assert.ok(!run(host,'https://other.example'))
+  assert.ok(!run(host+'.other.example'))
+  assert.ok(!run(host,'null'))
+  assert.ok(!sameOrigin({host,origin:'https://'+host,'sec-fetch-site':'cross-site'}))
+ }
  assert.ok(run('prod.example'))
  assert.ok(run('test-123.vercel.app'))
  assert.ok(run('test-main.vercel.app'))
@@ -63,6 +70,8 @@ test('Vercel domains, preview isolation, local development and secure cookies',a
  await handler({method:'POST',query:{op:'logout'},headers:{host:'prod.example',origin:'https://prod.example','content-type':'application/json'},body:{}},res)
  assert.ok(res.cookies.every(s=>s.includes('; Secure')&&s.includes('; HttpOnly')))
  process.env.VERCEL_ENV='preview'
+ assert.ok(!run('skill.portfoliobyson.site'))
+ assert.ok(!run('mkt-gold.vercel.app'))
  assert.ok(!run('prod.example'))
  assert.ok(run('test-123.vercel.app'))
  for(const k of ['VERCEL','VERCEL_URL','VERCEL_PROJECT_PRODUCTION_URL','VERCEL_BRANCH_URL','VERCEL_ENV'])delete process.env[k]
