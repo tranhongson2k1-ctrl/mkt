@@ -2,13 +2,19 @@
 
 Bản xuất từ giao diện Skill Lab đã chốt ngày 29/12/2026. 180 buổi Marketing, 180 buổi AI, phiếu thực hành và hai chuyển cảnh đều nằm trong mã nguồn. Website dùng JavaScript, Vercel Node.js Functions và Supabase Auth + PostgreSQL. Không cần ChatGPT Sites hoặc Cloudflare D1 để chạy.
 
+## Cập nhật bản tự nhận tên miền
+
+Nếu đã tải bản trước lên GitHub, hãy chép đè các tệp trong ZIP này vào thư mục gốc của kho, giữ nguyên .git và .env.local riêng của bạn. Hai tệp sửa lỗi là `build.js` và `api/backend.js`. Không chạy lại SQL nếu đã cài đặt. Commit và đẩy lên nhánh đang liên kết Vercel. Dùng bản deploy của commit mới.
+
+Vercel chỉ cần ba biến Supabase ở bảng dưới. Không cần APP_ORIGIN trên Vercel. Giữ bật Automatically expose System Environment Variables. Khi xử lý POST, máy chủ đối chiếu Origin với Host và tên miền do Vercel cung cấp. Production dùng VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL hoặc VERCEL_BRANCH_URL. Preview dùng địa chỉ deploy hoặc nhánh tương ứng. Nếu có nhiều tên miền tùy chỉnh, dùng tên miền Production chính hoặc chuyển hướng bí danh về tên miền đó. Khi phát triển cục bộ dùng http://localhost:3000.
+
 ## Bắt đầu nhanh
 
 1. Giải nén ZIP. Mở đúng thư mục chứa package.json và vercel.json. Dùng Node.js 24 và npm. Tạo **một dự án Supabase riêng** cho Skill Lab.
 2. Vào Supabase → SQL Editor, dán toàn bộ nội dung `supabase/001_skilllab.sql` và chạy một lần với quyền postgres. Script tạo các bảng, quyền và hàm phục vụ ứng dụng. Giữ Data API bật cho schema public. Chưa chạy file 002.
-3. Trong Authentication, bật Email/Password và xác nhận email. Đặt Site URL bằng địa chỉ chính của website, ví dụ `https://ten-du-an.vercel.app`, không thêm dấu gạch chéo cuối. Đặt mật khẩu tối thiểu 12 ký tự. Cấu hình nhà cung cấp SMTP cho email gửi tới học viên và kiểm thử trước khi mở đăng ký rộng rãi.
+3. Trong Authentication, bật Email/Password và xác nhận email. Sau khi deploy, đặt Site URL trong Supabase theo địa chỉ Production thực tế có https:// để liên kết trong email mở đúng website. Đặt mật khẩu tối thiểu 12 ký tự. Cấu hình nhà cung cấp SMTP cho email gửi tới học viên và kiểm thử trước khi mở đăng ký rộng rãi.
 4. Cập nhật hai mẫu email bên dưới. Đây là bước cần thiết cho các liên kết xác nhận và đặt lại mật khẩu.
-5. Đưa mã nguồn vào kho Git riêng và nhập kho trên Vercel. Chọn Framework Preset **Other** và Root Directory chứa package.json. Giữ cấu hình build và output theo vercel.json. Thêm các biến môi trường trước khi Deploy. Nếu tên miền cuối khác tên dự kiến, sửa APP_ORIGIN và Site URL rồi triển khai lại.
+5. Đưa mã nguồn vào kho Git riêng và nhập kho trên Vercel. Chọn Framework Preset **Other** và Root Directory chứa package.json. Giữ cấu hình build và output theo vercel.json. Thêm các biến môi trường trước khi Deploy.
 6. Tạo tài khoản quản trị theo phần tiếp theo, kiểm tra lại bằng một tài khoản học viên riêng.
 
 ## Tạo tài khoản quản trị đầu tiên
@@ -29,14 +35,13 @@ update public.sl_people set is_admin=false where id='THAY_UUID_QUAN_TRI_VIEN';
 
 | Tên | Cách cấu hình |
 | --- | --- |
-| APP_ORIGIN | Chính xác giao thức + tên miền của bản triển khai, không thêm đường dẫn hoặc dấu / cuối. Máy cá nhân dùng http://localhost:3000 |
 | SUPABASE_URL | Project URL lấy từ Supabase |
 | SUPABASE_PUBLISHABLE_KEY | Publishable key của cùng dự án |
 | SUPABASE_SECRET_KEY | Secret key của cùng dự án. Chỉ khai báo phía máy chủ, chọn Sensitive trên Vercel |
 | OPENAI_API_KEY | Tùy chọn. Chỉ cấu hình phía máy chủ khi muốn sử dụng AI thật |
 | OPENAI_MODEL | Tùy chọn. Mặc định gpt-5.4-mini. Chọn model hỗ trợ Responses API |
 
-Mỗi môi trường cần APP_ORIGIN và cấu hình email tương ứng. Không dùng khóa production cho bản xem thử. Không commit .env.local. Không đặt khóa trong thư mục public, mã trình duyệt, ảnh chụp hay nội dung bài học.
+Mỗi môi trường cần cấu hình email tương ứng. Không dùng khóa production cho bản xem thử. Không commit .env.local. Không đặt khóa trong thư mục public, mã trình duyệt, ảnh chụp hay nội dung bài học.
 
 ## Mẫu email Supabase
 

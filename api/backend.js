@@ -3,6 +3,23 @@ import {readFileSync} from 'node:fs'
 import {createHash,randomBytes} from 'node:crypto'
 import {check,field,grant,validate} from '../lib/validate.js'
 const env=process.env
+// Use the domain assigned to this deployment. Never trust an Origin by itself.
+function localDevelopment(){
+ return env.VERCEL!=='1' && !env.VERCEL_URL && !env.VERCEL_PROJECT_PRODUCTION_URL && env.NODE_ENV!=='production'
+}
+export function sameOrigin(headers){
+ const host=headers.host?.toLowerCase()
+ if(!host || !headers.origin)return false
+ if(localDevelopment()){
+  return ['localhost:3000','127.0.0.1:3000'].includes(host) && headers.origin==='http://'+host
+ }
+ if(headers.origin!=='https://'+host)return false
+ if(headers['sec-fetch-site'] && headers['sec-fetch-site']!=='same-origin')return false
+ const domains=[env.VERCEL_URL,env.VERCEL_BRANCH_URL]
+ if(!env.VERCEL_ENV || env.VERCEL_ENV==='production')domains.push(env.VERCEL_PROJECT_PRODUCTION_URL)
+ if(domains.some(domain=>domain && domain.toLowerCase()===host))return true
+ return false
+}
 const period=()=>new Date(Date.now()+25200000).toISOString().slice(0,7)
 const hash=x=>createHash('sha256').update(x).digest('hex')
 const client=k=>createClient(env.SUPABASE_URL,k,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})
@@ -15,7 +32,7 @@ async function db(query){
  return data
 }
 function cookie(res,session){
- const secure=env.APP_ORIGIN.startsWith('https://')?'; Secure':''
+ const secure=localDevelopment()?'':'; Secure'
  const values=[['access',session?.access_token],['refresh',session?.refresh_token]]
  res.setHeader('Set-Cookie',values.map(([k,v])=>'sl_'+k+'='+encodeURIComponent(v||'')+'; HttpOnly; Path=/; SameSite=Lax; Max-Age='+(v?604800:0)+secure))
 }
@@ -115,8 +132,8 @@ export default async function handler(req,res){
  const q=req.query||{},op=q.op,isPage=pages.includes(op),post=req.method==='POST'
  try{
   check(typeof op==='string'&&(post?['login','logout','forgot','register','confirm','reset','test','profile','change','save'].includes(op):req.method==='GET'&&(isPage||['me','people','backup'].includes(op))),'Đường dẫn không hợp lệ.',404)
-  check(env.APP_ORIGIN&&env.SUPABASE_URL&&env.SUPABASE_SECRET_KEY&&env.SUPABASE_PUBLISHABLE_KEY,'Chưa cấu hình môi trường. Xem README.md.',503)
-  if(post)check(req.headers.origin===env.APP_ORIGIN&&req.headers['content-type']?.split(';')[0]==='application/json','Yêu cầu sai nguồn.',403)
+  check(env.SUPABASE_URL&&env.SUPABASE_SECRET_KEY&&env.SUPABASE_PUBLISHABLE_KEY,'Chưa cấu hình môi trường. Xem README.md.',503)
+  if(post)check(sameOrigin(req.headers)&&req.headers['content-type']?.split(';')[0]==='application/json','Yêu cầu sai nguồn.',403)
   const b=post?req.body:{}
   check(b&&typeof b==='object'&&!Array.isArray(b))
   const svc=client(env.SUPABASE_SECRET_KEY),sb=client(env.SUPABASE_PUBLISHABLE_KEY)

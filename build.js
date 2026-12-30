@@ -20,8 +20,7 @@ for(const [type,variable] of [['marketing','mods.flatMap(x=>x.lessons)'],['ai','
  assert.equal(vm.runInNewContext(data+';'+variable+'.length'),180)
 }
 if(process.env.VERCEL==='1'){
- for(const k of ['APP_ORIGIN','SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','SUPABASE_SECRET_KEY'])assert(process.env[k], 'Missing '+k)
- const url=new URL(process.env.APP_ORIGIN)
- assert(url.protocol==='https:'&&url.origin===process.env.APP_ORIGIN,'APP_ORIGIN must be an HTTPS origin without trailing slash')
+ for(const k of ['SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY','SUPABASE_SECRET_KEY'])assert(process.env[k], 'Missing '+k)
+
 }
 console.log('Skill Lab • checked 360 lessons and Vercel assets')
