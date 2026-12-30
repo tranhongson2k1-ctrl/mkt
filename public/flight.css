@@ -1,0 +1,28 @@
+.still-art,.flight-art{position:absolute;pointer-events:none}
+.still-art svg,.flight-art svg,.neural svg{width:100%;height:100%;overflow:visible;display:block}
+.departure,.course-wash,.skill-enter{position:fixed;inset:0;overflow:hidden;z-index:1000;pointer-events:none}
+.departure{pointer-events:auto;cursor:progress;touch-action:none;isolation:isolate}
+.course-wash,.skill-enter{background:radial-gradient(ellipse at 50% 45%,#21865e,#0e563f 68%,#073d31)}
+.course-wash{z-index:0}
+.digital .course-wash,.skill-enter.digital{background:radial-gradient(ellipse at 50% 45%,#7351d7,#423092 65%,#271e62)}
+.flight-art{z-index:3;filter:drop-shadow(0 10px 14px #12213530)}
+.flight-title{position:absolute;top:calc(50% - .7em);width:100%;font:700 clamp(38px,6vw,82px)/1.4 Man,Inter,sans-serif;color:#f6fff1;text-align:center;letter-spacing:-.05em;z-index:2}
+.digital .flight-title{top:calc(42% + min(165px,36vw,21vh));font-size:clamp(32px,4vw,56px)}
+.jet{transform-origin:52% 43%;animation:burn .105s ease-in-out infinite alternate}
+@keyframes burn{to{transform:scaleY(1.22);filter:drop-shadow(0 4px 7px #ffad22)}}
+.jet-spark,.streak,.signal,.neural{position:absolute;pointer-events:none}
+.jet-spark{width:8px;height:8px;border-radius:50%;background:#ffdf8f;box-shadow:0 0 9px #ffbd45}
+.streak{height:85px;width:2px;background:linear-gradient(transparent,#c1ffcc,transparent)}
+.sensor,.eyes{filter:drop-shadow(0 0 7px #76ffeb)}
+.eyes{animation:blink-bot .54s ease;transform-box:fill-box;transform-origin:center}
+@keyframes blink-bot{0%,20%,55%,100%{transform:scaleY(1)}36%{transform:scaleY(.06)}}
+.signal{border:2px solid #a0ffe9;border-radius:50%;width:125px;height:125px;margin:-62.5px;box-shadow:0 0 20px #a0ffe98f}
+.neural{width:min(325px,72vw,42vh);top:42%;left:50%;translate:-50% -50%;filter:drop-shadow(0 0 6px #95ffe4)}
+.skill-enter{animation:open-course .47s cubic-bezier(.35,0,.2,1) both}
+@keyframes open-course{0%{clip-path:circle(145vmax at 50% 50%)}100%{clip-path:circle(0 at 50% 50%)}}
+@media(prefers-reduced-motion:reduce){.departure,.skill-enter{display:none}}
+@property --aperture{syntax:"<length>";inherits:false;initial-value:0px}
+@supports (mask-image:radial-gradient(circle,transparent,black)){
+ .skill-enter{mask-image:radial-gradient(circle,transparent var(--aperture),black calc(var(--aperture) + 12px));animation-name:unveil}
+ @keyframes unveil{from{--aperture:0px}to{--aperture:78vmax;opacity:0}}
+}

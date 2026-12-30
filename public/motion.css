@@ -1,0 +1,118 @@
+:root{--ease:cubic-bezier(.22,.78,.23,1)}
+body{--wash:color-mix(in srgb,var(--green) 7%,white);--halo:color-mix(in srgb,var(--green) 15%,transparent);--shadow:0 5px 18px #14293b06,0 1px 3px #14293b04;min-height:100vh}
+header{box-shadow:0 3px 20px #13233c04}
+body.hub{background:radial-gradient(ellipse at 9% 20%,#def2e973,transparent 40%),radial-gradient(ellipse at 94% 40%,#e8e3ff69,transparent 45%),#f9fafb}
+.hub .logo{font-size:1.52rem;gap:10px}
+.hub .logo i{width:38px;height:38px;padding:0;display:grid;place-items:center;background:#114b3c}
+.hub .intro{margin:42px 0 32px}
+.intro h1{letter-spacing:-.052em}
+.intro h1 span{position:relative;color:#11634b;display:inline-block;white-space:nowrap}
+.intro h1 svg{position:absolute;left:0;bottom:-5px;width:100%;height:12px;z-index:-1}
+.intro h1 path{stroke-dasharray:200;animation:drawLine .68s .15s var(--ease) backwards}
+.hub .intro p{margin-top:14px}
+.hub .total{display:flex;gap:13px;align-items:center;color:var(--muted)}
+.total strong{display:block;color:#163c35;font:700 1.26rem Man}
+.total .dial{width:56px;height:56px;display:grid;place-items:center;background:conic-gradient(#107659 var(--fill),#e2ebe7 0);border-radius:50%}
+.dial svg{box-sizing:content-box;padding:10px;background:white;color:#1a745b;border-radius:50%}
+.hub .course{--ink:#105742;--bg:#bef2d9;box-shadow:0 6px 22px #172f3710;border-color:#143a331c}
+.hub .course+.course{--ink:#5134aa;--bg:#d5caff}
+.hub .cover{background:radial-gradient(ellipse at 68% 48%,#ffffff88,transparent 51%),linear-gradient(115deg,color-mix(in srgb,var(--bg),white 46%),var(--bg));isolation:isolate;overflow:hidden}
+.cover:before,.banner:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#24335633 1px,transparent 1.25px) 0 0/15px 15px;mask-image:linear-gradient(110deg,transparent 30%,black);opacity:.62;pointer-events:none;transition:translate .6s var(--ease)}
+.hub .cover small{font-size:12px;letter-spacing:.12em;display:flex;gap:8px;align-items:center}
+.cover small:before{content:"";height:2px;width:21px;background:currentColor}
+.hub .cover h2{letter-spacing:-.05em;margin:8px 0}
+.cover img,.hero img{transition:transform .55s var(--ease);animation:settle 1.05s var(--ease) both;pointer-events:none}
+.hub .cover img{right:2%;height:95%;filter:drop-shadow(0 12px 10px #28326314)}
+.hub .course+.course img{animation-delay:.11s}
+.hub .inside2{padding:23px 29px 28px}
+.hub .inside2 small{font-size:.875rem}
+.hub .inside2 h3{margin:5px 0 15px}
+.hub .inside2 .flex{font-size:.875rem}
+.hub .meter{margin:10px 0 22px;height:7px;overflow:hidden}
+.meter div,.track i{transform-origin:left;animation:progress .85s .16s var(--ease) backwards}
+.hub .go{display:inline-flex;gap:14px;border-radius:13px;padding:14px 19px;box-shadow:0 4px 10px color-mix(in srgb,var(--ink) 15%,transparent)}
+.hub .actions2 .go:hover{text-decoration:none}
+.hub .find,.hub details,.panel,.card,.hero{box-shadow:var(--shadow)}
+.hub .find{padding:15px 20px;color:#45605a;margin-top:30px}
+.hub .find input{background:transparent;color:#152f29}
+.hub details{border-radius:15px;padding:17px 20px;border:1px solid var(--border);margin-top:10px}
+.hub summary{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hub summary::-webkit-details-marker{display:none}
+.hub summary:after{content:"+";font:400 23px/1 Inter;color:var(--green);transition:transform .3s var(--ease)}
+.hub details[open] summary:after{transform:rotate(45deg)}
+.hub details p{line-height:1.7;color:#4a5d58}
+.hub summary:hover{text-decoration:none}
+.hub .entry{padding:14px;border-radius:12px}
+.hub #results:not(:empty){padding:8px 12px;background:#fff;border-radius:15px;border:1px solid var(--border)}
+.hub footer{margin:28px auto;padding:0 0 28px}
+.hub footer a,.hub .entry,.hub summary,.hub .links a,.actions2 a:not(.go),.link,nav a,.item,.item .num,.light,.avatar,.logo i,.logo svg,.search,.find,textarea,.project,.rates,details,#quiz label,.article .fieldhelp em{transition:color .2s,background-color .22s,border-color .2s,box-shadow .22s,transform .32s var(--ease)}
+.links a,.actions2 a:not(.go){position:relative}
+.links a:after,.actions2 a:not(.go):after{content:"";position:absolute;bottom:-5px;left:0;width:100%;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.btn,.go,.card,.course,.action,.light{transition:transform .36s var(--ease),box-shadow .32s,border-color .24s,background-color .22s,filter .24s}
+.go svg,.btn svg,.item svg,nav svg,.find svg,.search svg,.banner .art{transition:transform .38s var(--ease)}
+.card .banner{overflow:hidden}
+.course,.card{isolation:isolate}
+.btn,.go,.action{position:relative;overflow:hidden;isolation:isolate}
+.btn:after,.go:after,.action:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,#ffffff30,transparent 70%);transform:translateX(-110%);pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+ .hub .course:hover,.grid .card:hover{transform:translateY(-5px);box-shadow:0 16px 36px -13px color-mix(in srgb,var(--ink,var(--green)) 27%,transparent);border-color:color-mix(in srgb,var(--ink,var(--green)) 27%,white);filter:none}
+ .course:hover .cover img,.hero:hover img{transform:translateY(-4px) scale(1.055) rotate(-2deg)}
+ .course+.course:hover .cover img{transform:translateY(-4px) scale(1.065) rotate(3deg)}
+ .course:hover .cover:before,.card:hover .banner:before{translate:5px -5px}
+ .card:hover .art{transform:scale(1.07) translateY(-3px)}
+ .btn:hover,.go:hover,.action:hover,.light:hover{transform:translateY(-2px);box-shadow:0 6px 15px var(--halo);filter:brightness(1.07)}
+ .go:hover svg,.item:hover>svg:last-child{transform:translateX(4px)}
+ .btn:hover:after,.go:hover:after,.action:hover:after{transform:translateX(110%);transition:transform .58s var(--ease)}
+ .logo:hover i,.logo:hover svg,.avatar:hover{transform:rotate(-7deg) scale(1.08)}
+ nav a:hover svg,.btn:hover svg{transform:translateY(-2px)}
+ .hub .links a:hover,.hub .actions2 a:not(.go):hover{text-decoration:none}
+ .links a:hover:after,.actions2 a:hover:after{transform:scaleX(1)}
+ .item:hover .num{background:var(--green);color:white;transform:scale(1.04)}
+ .item:hover,.hub .entry:hover,#quiz label:hover{background:var(--wash)}
+ .hub summary:hover,.hub footer a:hover{color:var(--green)}
+ .article textarea:hover{border-color:var(--green)}
+}
+:is(.btn,.go,.light,.action,.card,nav a,.avatar):active{transform:scale(.97);transition-duration:.09s}
+:where(a,button,summary,select,input):focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.cover:focus-visible{outline-offset:-5px}
+.find:focus-within,.search:focus-within,.article textarea:focus,.article input.project:focus,dialog textarea:focus{box-shadow:0 0 0 4px var(--halo);border-color:var(--green);outline:0;background:white}
+.search input:focus,.find input:focus{outline:none}
+.find:focus-within svg,.search:focus-within svg{color:var(--green);transform:scale(1.1) rotate(-9deg)}
+.article label:focus-within .fieldhelp em{background:var(--wash);box-shadow:inset 2px 0 var(--green)}
+#quiz label{padding:10px 12px;border-radius:12px;border:1px solid var(--border)}
+#quiz label:has(:checked){border-color:var(--green);background:var(--wash)}
+.article input[type=checkbox],.article input[type=radio]{accent-color:var(--green)}
+.readline{position:fixed;z-index:90;top:0;left:0;width:100%;height:3px;pointer-events:none;transform:scaleX(0);transform-origin:left;background:var(--green)}
+.hub .intro,.course,.head,.dash,.learn article,.learn aside,.grid .card,.module,.hub .find,dialog[open],.answer,.rubric,details[open]>:not(summary),.badge:not(:empty):not(.locked){animation:arrive .45s var(--ease) backwards}
+.course:first-child,.dash,.learn aside{animation-delay:.055s}
+.course+.course,.hub .find{animation-delay:.13s}
+.grid .card:nth-child(3n+2){animation-delay:.055s}
+.grid .card:nth-child(3n){animation-delay:.11s}
+dialog[open]::backdrop{animation:soft .22s both;backdrop-filter:blur(4px)}
+@keyframes arrive{from{opacity:0;translate:0 12px}}
+@keyframes drawLine{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+@keyframes settle{0%{opacity:0;translate:0 12px}65%{opacity:1;translate:0 -4px}100%{opacity:1;translate:none}}
+@keyframes progress{from{transform:scaleX(0)}}
+@keyframes soft{from{opacity:0}}
+@media(max-width:850px){
+ .hub .intro{margin:24px 0 18px}.hub .intro p{font-size:.93rem}
+ .hub .total{gap:9px;margin-top:14px}.total .dial{width:31px;height:31px}.dial svg{width:16px;height:16px;padding:5px}.total strong{display:inline;font-size:1rem;margin-right:6px}
+ .hub .inside2{padding:18px 20px 21px}.hub .inside2 h3{min-height:0}
+ .hub .find{margin-top:18px;padding:14px}.hub .find input{font-size:1rem}.hub .go{padding:12px 14px;gap:7px}
+ .hub .actions2{flex-wrap:wrap}.hub .actions2 a{min-height:44px}.hub .pair{gap:18px}
+ .hub .cover{height:clamp(160px,42vw,208px)}.hub .cover img{max-width:43%}
+ .hub .cover span{font-size:.8rem}.hub .logo{font-size:1.22rem}
+ .hub details{padding:16px}.hub .links a{min-height:44px}.hub footer{flex-wrap:wrap}
+}
+@media(max-width:370px){.hub .cover{padding:14px}.hub .cover img{width:38%}.hub .actions2{gap:9px;font-size:13px}.hub .go{padding:11px}.hub .links{gap:7px}.hub .logo{gap:6px;font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after,dialog[open]::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .course:hover,.card:hover,.course:hover .cover img,.hero:hover img,.card:hover .art,.btn:hover,.go:hover,.item:hover .num,.logo:hover svg,.logo:hover i,.avatar:hover,.light:hover{transform:none!important}
+ .btn:after,.go:after,.action:after{display:none}
+}
+.hub .cover{align-items:flex-start;gap:0}
+.intro h1{letter-spacing:-.04em}
+.intro h1 span{isolation:isolate}
+.hub .cover h2{letter-spacing:-.04em}
+@media(max-width:400px){.hub .cover span{max-width:55%;font-size:.76rem}.hub .cover img{right:0}}
+@media(prefers-reduced-motion:reduce){.hub .cover:before,.banner:before,.go svg,.btn svg,.item svg,.logo svg,.logo i,.card,.art,.light,.avatar,nav a svg,.item .num,.find svg,.search svg{transform:none!important;translate:none!important}}
